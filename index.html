@@ -28,6 +28,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    /* جعل الصفحة تغطي كامل شاشة الآيفون تماماً وبدون أي حركة أو ارتداد */
     html, body {
       width: 100%;
       height: 100%;
@@ -41,7 +42,9 @@
     body {
       display: flex;
       justify-content: center;
-      align-items: center;
+      align-items: stretch;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
     }
 
     #splash-screen {
@@ -99,17 +102,16 @@
       letter-spacing: 0.5px;
     }
 
+    /* توسيع حاوية التطبيق لتأخذ الشاشة كاملة وعرض مريح */
     .app-wrapper {
       width: 100%;
-      max-width: 380px;
-      max-height: 94vh;
+      height: 100%;
+      max-width: 480px;
       background-color: var(--bg-color);
-      border-radius: 26px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 0 3px #262a33;
-      padding: 14px 12px;
+      padding: 16px 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      justify-content: space-between;
       position: relative;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
@@ -119,11 +121,11 @@
     .app-wrapper { -ms-overflow-style: none; scrollbar-width: none; }
 
     .wrapper-sunrise {
-      background: linear-gradient(180deg, rgba(212, 110, 52, 0.18) 0%, rgba(41, 128, 185, 0.1) 35%, var(--bg-color) 65%);
+      background: linear-gradient(180deg, rgba(212, 110, 52, 0.15) 0%, rgba(41, 128, 185, 0.08) 40%, var(--bg-color) 70%);
     }
 
     .wrapper-sunset {
-      background: linear-gradient(180deg, rgba(142, 68, 173, 0.18) 0%, rgba(211, 84, 0, 0.12) 35%, var(--bg-color) 65%);
+      background: linear-gradient(180deg, rgba(142, 68, 173, 0.15) 0%, rgba(211, 84, 0, 0.08) 40%, var(--bg-color) 70%);
     }
 
     .app-header {
@@ -131,73 +133,81 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      margin-bottom: 4px;
     }
 
     .logo-circle {
       position: relative;
-      width: 50px;
-      height: 50px;
+      width: 46px;
+      height: 46px;
       background: rgba(212, 175, 55, 0.1);
       border: 1.5px solid rgba(212, 175, 55, 0.3);
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
-    .logo-circle i { font-size: 22px; color: var(--gold-accent); }
-    .app-header h1 { font-size: 18px; font-weight: 800; color: #ffffff; }
-    .app-header p { font-size: 10.5px; color: var(--gold-accent); }
+    .logo-circle i { font-size: 20px; color: var(--gold-accent); }
+    .app-header h1 { font-size: 17px; font-weight: 800; color: #ffffff; }
+    .app-header p { font-size: 10px; color: var(--gold-accent); }
 
     .info-banner {
-      background: transparent;
-      border: none;
-      padding: 2px;
+      background: rgba(24, 26, 32, 0.6);
+      border: 1px solid #262a33;
+      border-radius: 12px;
+      padding: 8px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 13px;
       color: var(--text-primary);
+      margin-bottom: 6px;
     }
 
-    .banner-side { display: flex; align-items: center; gap: 5px; }
-    .banner-divider-single { width: 1.5px; height: 34px; background-color: #4a5160; }
+    .banner-side { display: flex; align-items: center; gap: 8px; }
+    .banner-divider-single { width: 1.5px; height: 30px; background-color: #3a4150; }
+
+    .calculator-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
 
     .calc-card {
       background-color: var(--card-bg);
       border-radius: 14px;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
-      margin-bottom: 2px;
       overflow: visible;
     }
 
     .tea-card { border: 1.5px solid var(--blue-accent); }
     .coffee-card { border: 1.5px solid var(--gold-accent); }
 
-    summary { list-style: none; padding: 8px 10px; cursor: pointer; user-select: none; }
+    summary { list-style: none; padding: 10px 12px; cursor: pointer; user-select: none; }
     summary::-webkit-details-marker { display: none; }
 
-    .summary-content { display: flex; align-items: center; gap: 7px; }
+    .summary-content { display: flex; align-items: center; gap: 8px; }
     .summary-content h2 { font-size: 13px; font-weight: 700; flex-grow: 1; color: #ffffff; }
     .toggle-icon { font-size: 10px; color: var(--text-secondary); transition: transform 0.3s ease; }
     .calc-card[open] .toggle-icon { transform: rotate(180deg); }
 
-    .card-content { padding: 0 10px 10px 10px; display: flex; flex-direction: column; gap: 6px; }
-    .input-group label { display: block; font-size: 10.5px; margin-bottom: 2px; font-weight: 600; color: var(--text-secondary); }
-    .big-input { font-size: 15px !important; font-weight: bold !important; text-align: center; padding: 5px !important; direction: ltr !important; }
+    .card-content { padding: 0 12px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+    .input-group label { display: block; font-size: 11px; margin-bottom: 3px; font-weight: 600; color: var(--text-secondary); }
+    .big-input { font-size: 16px !important; font-weight: bold !important; text-align: center; padding: 6px !important; direction: ltr !important; }
 
-    .input-field-wrapper { border: 1px solid var(--blue-accent); border-radius: 8px; padding: 1px; background: transparent; }
+    .input-field-wrapper { border: 1px solid var(--blue-accent); border-radius: 9px; padding: 1px; background: transparent; }
     .input-field, .custom-select-wrapper { position: relative; display: flex; align-items: center; }
-    .input-field i, .custom-select-wrapper i { position: absolute; right: 10px; font-size: 11px; color: var(--text-secondary); }
+    .input-field i, .custom-select-wrapper i { position: absolute; right: 12px; font-size: 12px; color: var(--text-secondary); }
 
     input[type="number"], select {
       width: 100%;
-      padding: 5px 30px 5px 6px;
+      padding: 6px 32px 6px 8px;
       border: 1px solid #323842;
-      border-radius: 8px;
+      border-radius: 9px;
       background-color: #21252d;
-      font-size: 12px;
+      font-size: 13px;
       color: #ffffff;
       font-weight: 600;
       appearance: none;
@@ -205,7 +215,7 @@
       text-align: right;
     }
 
-    .input-field-wrapper input[type="number"] { border: none; border-radius: 7px; padding: 5px 30px 5px 6px; background-color: #21252d; direction: ltr; text-align: center; }
+    .input-field-wrapper input[type="number"] { border: none; border-radius: 8px; padding: 6px 32px 6px 8px; background-color: #21252d; direction: ltr; text-align: center; }
     input[type="number"]:focus, select:focus { outline: none; border-color: var(--blue-accent); background-color: #262c36; }
 
     .custom-select-wrapper::after {
@@ -213,28 +223,20 @@
       font-family: 'Font Awesome 6 Free';
       font-weight: 900;
       position: absolute;
-      left: 10px;
+      left: 12px;
       color: var(--text-secondary);
       pointer-events: none;
-      font-size: 9px;
+      font-size: 10px;
     }
 
-    .results-panel { background-color: #12141a; border: 1px solid #262a33; border-radius: 8px; padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+    .results-panel { background-color: #12141a; border: 1px solid #262a33; border-radius: 9px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
     .result-item { display: flex; justify-content: space-between; align-items: center; }
-    .result-item .label { font-size: 10.5px; color: var(--text-secondary); display: flex; align-items: center; gap: 4px; }
-    .result-item .value { font-size: 12px; font-weight: bold; color: #ffffff; direction: ltr; }
-    .result-item .value strong { font-size: 15px; color: #ffffff; }
-    .result-item .value small { font-size: 9.5px; font-weight: normal; color: var(--text-secondary); }
+    .result-item .label { font-size: 11px; color: var(--text-secondary); display: flex; align-items: center; gap: 5px; }
+    .result-item .value { font-size: 13px; font-weight: bold; color: #ffffff; direction: ltr; }
+    .result-item .value strong { font-size: 16px; color: #ffffff; }
+    .result-item .value small { font-size: 10px; font-weight: normal; color: var(--text-secondary); }
 
-    .advanced-settings { border-top: 1px solid #262a33; padding-top: 4px; }
-    .settings-trigger { display: none; }
-    .settings-label { display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; color: var(--text-secondary); cursor: pointer; user-select: none; }
-    .plus-icon { transition: transform 0.3s ease; }
-    .settings-trigger:checked ~ .settings-label .plus-icon { transform: rotate(45deg); }
-    .settings-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; display: flex; flex-direction: column; gap: 4px; }
-    .settings-trigger:checked ~ .settings-content { max-height: 180px; margin-top: 4px; }
-
-    .mini-footer { text-align: center; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 1.5px; font-weight: 700; color: var(--blue-accent); margin-top: 2px; }
+    .mini-footer { text-align: center; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 1.5px; font-weight: 700; color: var(--blue-accent); margin-top: 6px; }
   </style>
 </head>
 <body>
@@ -248,115 +250,115 @@
   </div>
 
   <div id="appWrapper" class="app-wrapper">
-    <header class="app-header">
-      <div class="logo-circle">
-        <i class="fas fa-mug-hot"></i>
-      </div>
-      <h1>عدّل مزاجك</h1>
-      <p>ارتشف الهدوء واستمتع بلحظة لا تنسى</p>
-    </header>
+    <div>
+      <header class="app-header">
+        <div class="logo-circle">
+          <i class="fas fa-mug-hot"></i>
+        </div>
+        <h1>عدّل مزاجك</h1>
+        <p>ارتشف الهدوء واستمتع بلحظة لا تنسى</p>
+      </header>
 
-    <div class="info-banner">
-      <div class="banner-side">
-        <i class="fas fa-mug-hot" style="font-size: 18px; color: #ffffff;"></i>
-        <div class="banner-divider-single" style="margin: 0 2px;"></div>
-        <div style="display: flex; align-items: center; gap: 4px;">
+      <div class="info-banner">
+        <div class="banner-side">
+          <i class="fas fa-mug-hot" style="font-size: 18px; color: #ffffff;"></i>
+          <div class="banner-divider-single"></div>
           <div style="display: flex; flex-direction: column; line-height: 1.2;">
             <span id="dynamicGreeting" style="font-weight: 700; color: var(--gold-accent); font-size: 12px;">صباح الخير</span>
             <span style="font-size: 10px; color: #ffffff;"><i class="fas fa-sun" style="color: #ffffff;"></i> 29° - 43°</span>
           </div>
         </div>
-      </div>
 
-      <div class="banner-side" style="justify-content: flex-end; text-align: left;">
-        <div style="display: flex; align-items: center; gap: 4px;">
-          <div style="display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2;">
-            <span id="hijriDate" style="font-size: 9.5px; font-weight: 600; color: #ffffff;" dir="ltr">15 / 02 / 1448</span>
-            <span id="gregorianDate" style="font-size: 9.5px; font-weight: 600; color: #ffffff;" dir="ltr">19 / 08 / 2026</span>
-          </div>
-          <div class="banner-divider-single" style="margin: 0 2px;"></div>
-          <div style="display: flex; flex-direction: column; line-height: 1.2;">
-            <span style="font-size: 11px; font-weight: 700; color: #fff;">Hello</span>
-            <span id="dayNameEn" style="font-size: 10px; color: #ffffff;">Wednesday</span>
+        <div class="banner-side" style="justify-content: flex-end; text-align: left;">
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <div style="display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2;">
+              <span id="hijriDate" style="font-size: 10px; font-weight: 600; color: #ffffff;" dir="ltr">15 / 02 / 1448</span>
+              <span id="gregorianDate" style="font-size: 10px; font-weight: 600; color: #ffffff;" dir="ltr">19 / 08 / 2026</span>
+            </div>
+            <div class="banner-divider-single"></div>
+            <div style="display: flex; flex-direction: column; line-height: 1.2;">
+              <span style="font-size: 11px; font-weight: 700; color: #fff;">Hello</span>
+              <span id="dayNameEn" style="font-size: 10px; color: #ffffff;">Wednesday</span>
+            </div>
           </div>
         </div>
       </div>
+
+      <main class="calculator-section">
+        <details class="calc-card tea-card" open>
+          <summary>
+            <div class="summary-content">
+              <i class="fas fa-leaf" style="color: #2ecc71;"></i>
+              <h2>حاسبة الشاي</h2>
+              <i class="fas fa-chevron-down toggle-icon"></i>
+            </div>
+          </summary>
+          
+          <div class="card-content">
+            <div class="input-group">
+              <label>كمية الماء (مل)</label>
+              <div class="input-field-wrapper">
+                <div class="input-field">
+                  <i class="fas fa-water"></i>
+                  <input type="number" id="teaWater" value="670" placeholder="670" class="big-input">
+                </div>
+              </div>
+            </div>
+
+            <div class="results-panel tea-results">
+              <div class="result-item sugar">
+                <span class="label"><i class="fas fa-cube" style="color: var(--gold-accent);"></i> السكر</span>
+                <span class="value"><strong id="sugarResult">36.0</strong> <small>غرام</small></span>
+              </div>
+              <div class="result-item tea">
+                <span class="label"><i class="fas fa-leaf" style="color: #2ecc71;"></i> الشاي</span>
+                <span class="value"><strong id="teaResult">8.0</strong> <small>غرام</small></span>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="calc-card coffee-card" open>
+          <summary>
+            <div class="summary-content">
+              <i class="fas fa-coffee" style="color: var(--gold-accent);"></i>
+              <h2>حاسبة القهوة</h2>
+              <i class="fas fa-chevron-down toggle-icon"></i>
+            </div>
+          </summary>
+
+          <div class="card-content">
+            <div class="input-group">
+              <label>كمية الماء (مل)</label>
+              <div class="input-field-wrapper">
+                <div class="input-field">
+                  <i class="fas fa-water"></i>
+                  <input type="number" id="coffeeWater" value="200" placeholder="200" class="big-input">
+                </div>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label>نسبة الاستخلاص (Ratio)</label>
+              <div class="custom-select-wrapper">
+                <i class="fas fa-divide ratio-icon"></i>
+                <select id="coffeeRatioSelect">
+                  <option value="15">1 : 15 (موزون)</option>
+                  <option value="16">1 : 16 (أخف)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="results-panel single-result coffee-results">
+              <div class="result-item coffee">
+                <span class="label"><i class="fas fa-mortar-pestle"></i> البن المطلوب</span>
+                <span class="value"><strong id="coffeeResult">13.33</strong> <small>غرام</small></span>
+              </div>
+            </div>
+          </div>
+        </details>
+      </main>
     </div>
-
-    <main class="calculator-section">
-      <details class="calc-card tea-card" open>
-        <summary>
-          <div class="summary-content">
-            <i class="fas fa-leaf" style="color: #2ecc71;"></i>
-            <h2>حاسبة الشاي</h2>
-            <i class="fas fa-chevron-down toggle-icon"></i>
-          </div>
-        </summary>
-        
-        <div class="card-content">
-          <div class="input-group">
-            <label>كمية الماء (مل)</label>
-            <div class="input-field-wrapper">
-              <div class="input-field">
-                <i class="fas fa-water"></i>
-                <input type="number" id="teaWater" value="670" placeholder="670" class="big-input">
-              </div>
-            </div>
-          </div>
-
-          <div class="results-panel tea-results">
-            <div class="result-item sugar">
-              <span class="label"><i class="fas fa-cube" style="color: var(--gold-accent);"></i> السكر</span>
-              <span class="value"><strong id="sugarResult">36.0</strong> <small>غرام</small></span>
-            </div>
-            <div class="result-item tea">
-              <span class="label"><i class="fas fa-leaf" style="color: #2ecc71;"></i> الشاي</span>
-              <span class="value"><strong id="teaResult">8.0</strong> <small>غرام</small></span>
-            </div>
-          </div>
-        </div>
-      </details>
-
-      <details class="calc-card coffee-card" open>
-        <summary>
-          <div class="summary-content">
-            <i class="fas fa-coffee" style="color: var(--gold-accent);"></i>
-            <h2>حاسبة القهوة</h2>
-            <i class="fas fa-chevron-down toggle-icon"></i>
-          </div>
-        </summary>
-
-        <div class="card-content">
-          <div class="input-group">
-            <label>كمية الماء (مل)</label>
-            <div class="input-field-wrapper">
-              <div class="input-field">
-                <i class="fas fa-water"></i>
-                <input type="number" id="coffeeWater" value="200" placeholder="200" class="big-input">
-              </div>
-            </div>
-          </div>
-
-          <div class="input-group">
-            <label>نسبة الاستخلاص (Ratio)</label>
-            <div class="custom-select-wrapper">
-              <i class="fas fa-divide ratio-icon"></i>
-              <select id="coffeeRatioSelect">
-                <option value="15">1 : 15 (موزون)</option>
-                <option value="16">1 : 16 (أخف)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="results-panel single-result coffee-results">
-            <div class="result-item coffee">
-              <span class="label"><i class="fas fa-mortar-pestle"></i> البن المطلوب</span>
-              <span class="value"><strong id="coffeeResult">13.33</strong> <small>غرام</small></span>
-            </div>
-          </div>
-        </div>
-      </details>
-    </main>
     
     <footer class="mini-footer">
       FAHAD | ABU YASSER
