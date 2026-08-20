@@ -15,7 +15,7 @@
       --bg-color: #0f1015;
       --card-bg: #181a20;
       --text-primary: #ffffff;
-      --text-secondary: #9ba1a6;
+      --text-secondary: #adb5bd;
       --gold-accent: #d4af37;
       --blue-accent: #3498db;
     }
@@ -42,8 +42,9 @@
       display: flex;
       justify-content: center;
       align-items: stretch;
-      padding-top: env(safe-area-inset-top);
-      padding-bottom: env(safe-area-inset-bottom);
+      /* تغطية الشاشة بالكامل وحذف الفراغات السوداء */
+      padding: 0;
+      margin: 0;
     }
 
     #splash-screen {
@@ -64,8 +65,8 @@
 
     .splash-logo-container {
       position: relative;
-      width: 85px;
-      height: 85px;
+      width: 90px;
+      height: 90px;
       background: rgba(212, 175, 55, 0.1);
       border: 1.5px solid rgba(212, 175, 55, 0.3);
       border-radius: 50%;
@@ -77,7 +78,7 @@
     }
 
     .splash-logo-container i {
-      font-size: 35px;
+      font-size: 38px;
       color: var(--gold-accent);
     }
 
@@ -87,26 +88,25 @@
     }
 
     #splash-screen h2 {
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 800;
       color: #ffffff;
       letter-spacing: 1px;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
     #splash-screen p {
-      font-size: 12px;
+      font-size: 13px;
       color: var(--gold-accent);
       font-weight: 700;
-      letter-spacing: 0.5px;
     }
 
     .app-wrapper {
       width: 100%;
       height: 100%;
-      max-width: 480px;
+      max-width: 100%;
       background-color: var(--bg-color);
-      padding: 12px 14px;
+      padding: calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 10px) 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -131,81 +131,81 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-bottom: 2px;
+      margin-bottom: 6px;
     }
 
     .logo-circle {
       position: relative;
-      width: 42px;
-      height: 42px;
+      width: 46px;
+      height: 46px;
       background: rgba(212, 175, 55, 0.1);
       border: 1.5px solid rgba(212, 175, 55, 0.3);
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 2px;
-    }
-
-    .logo-circle i { font-size: 18px; color: var(--gold-accent); }
-    .app-header h1 { font-size: 16px; font-weight: 800; color: #ffffff; }
-    .app-header p { font-size: 9.5px; color: var(--gold-accent); }
-
-    .info-banner {
-      background: rgba(24, 26, 32, 0.6);
-      border: 1px solid #262a33;
-      border-radius: 12px;
-      padding: 6px 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      color: var(--text-primary);
       margin-bottom: 4px;
     }
 
-    .banner-side { display: flex; align-items: center; gap: 6px; }
-    .banner-divider-single { width: 1.5px; height: 28px; background-color: #3a4150; }
+    .logo-circle i { font-size: 20px; color: var(--gold-accent); }
+    .app-header h1 { font-size: 18px; font-weight: 800; color: #ffffff; }
+    .app-header p { font-size: 11px; color: var(--gold-accent); }
+
+    .info-banner {
+      background: rgba(24, 26, 32, 0.8);
+      border: 1px solid #2e3440;
+      border-radius: 14px;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .banner-side { display: flex; align-items: center; gap: 8px; }
+    .banner-divider-single { width: 1.5px; height: 32px; background-color: #434c5e; }
 
     .calculator-section {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
 
     .calc-card {
       background-color: var(--card-bg);
-      border-radius: 12px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
       overflow: visible;
     }
 
     .tea-card { border: 1.5px solid var(--blue-accent); }
     .coffee-card { border: 1.5px solid var(--gold-accent); }
 
-    summary { list-style: none; padding: 8px 10px; cursor: pointer; user-select: none; }
+    summary { list-style: none; padding: 10px 12px; cursor: pointer; user-select: none; }
     summary::-webkit-details-marker { display: none; }
 
-    .summary-content { display: flex; align-items: center; gap: 6px; }
-    .summary-content h2 { font-size: 12.5px; font-weight: 700; flex-grow: 1; color: #ffffff; }
-    .toggle-icon { font-size: 10px; color: var(--text-secondary); transition: transform 0.3s ease; }
+    .summary-content { display: flex; align-items: center; gap: 8px; }
+    .summary-content h2 { font-size: 14px; font-weight: 700; flex-grow: 1; color: #ffffff; }
+    .toggle-icon { font-size: 11px; color: var(--text-secondary); transition: transform 0.3s ease; }
     .calc-card[open] .toggle-icon { transform: rotate(180deg); }
 
-    .card-content { padding: 0 10px 10px 10px; display: flex; flex-direction: column; gap: 6px; }
-    .input-group label { display: block; font-size: 10.5px; margin-bottom: 2px; font-weight: 600; color: var(--text-secondary); }
-    .big-input { font-size: 15px !important; font-weight: bold !important; text-align: center; padding: 5px !important; direction: ltr !important; }
+    .card-content { padding: 0 12px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+    .input-group label { display: block; font-size: 12px; margin-bottom: 3px; font-weight: 700; color: var(--text-secondary); }
+    .big-input { font-size: 18px !important; font-weight: bold !important; text-align: center; padding: 7px !important; direction: ltr !important; }
 
-    .input-field-wrapper { border: 1px solid var(--blue-accent); border-radius: 8px; padding: 1px; background: transparent; }
+    .input-field-wrapper { border: 1px solid var(--blue-accent); border-radius: 10px; padding: 1px; background: transparent; }
     .input-field, .custom-select-wrapper { position: relative; display: flex; align-items: center; }
-    .input-field i, .custom-select-wrapper i { position: absolute; right: 10px; font-size: 11px; color: var(--text-secondary); }
+    .input-field i, .custom-select-wrapper i { position: absolute; right: 12px; font-size: 13px; color: var(--text-secondary); }
 
     input[type="number"], select {
       width: 100%;
-      padding: 5px 30px 5px 6px;
-      border: 1px solid #323842;
-      border-radius: 8px;
+      padding: 7px 34px 7px 10px;
+      border: 1px solid #3b4252;
+      border-radius: 10px;
       background-color: #21252d;
-      font-size: 12px;
+      font-size: 14px;
       color: #ffffff;
       font-weight: 600;
       appearance: none;
@@ -213,36 +213,36 @@
       text-align: right;
     }
 
-    .input-field-wrapper input[type="number"] { border: none; border-radius: 7px; padding: 5px 30px 5px 6px; background-color: #21252d; direction: ltr; text-align: center; }
-    input[type="number"]:focus, select:focus { outline: none; border-color: var(--blue-accent); background-color: #262c36; }
+    .input-field-wrapper input[type="number"] { border: none; border-radius: 9px; padding: 7px 34px 7px 10px; background-color: #21252d; direction: ltr; text-align: center; }
+    input[type="number"]:focus, select:focus { outline: none; border-color: var(--blue-accent); background-color: #2b303c; }
 
     .custom-select-wrapper::after {
       content: '\f107';
       font-family: 'Font Awesome 6 Free';
       font-weight: 900;
       position: absolute;
-      left: 10px;
+      left: 12px;
       color: var(--text-secondary);
       pointer-events: none;
-      font-size: 9px;
+      font-size: 10px;
     }
 
-    .results-panel { background-color: #12141a; border: 1px solid #262a33; border-radius: 8px; padding: 6px 8px; display: flex; flex-direction: column; gap: 4px; }
+    .results-panel { background-color: #12141a; border: 1px solid #2e3440; border-radius: 10px; padding: 9px 11px; display: flex; flex-direction: column; gap: 6px; }
     .result-item { display: flex; justify-content: space-between; align-items: center; }
-    .result-item .label { font-size: 10.5px; color: var(--text-secondary); display: flex; align-items: center; gap: 4px; }
-    .result-item .value { font-size: 12px; font-weight: bold; color: #ffffff; direction: ltr; }
-    .result-item .value strong { font-size: 15px; color: #ffffff; }
-    .result-item .value small { font-size: 9.5px; font-weight: normal; color: var(--text-secondary); }
+    .result-item .label { font-size: 12px; color: var(--text-secondary); display: flex; align-items: center; gap: 6px; font-weight: 600; }
+    .result-item .value { font-size: 14px; font-weight: bold; color: #ffffff; direction: ltr; }
+    .result-item .value strong { font-size: 17px; color: #ffffff; }
+    .result-item .value small { font-size: 11px; font-weight: normal; color: var(--text-secondary); }
 
-    .advanced-settings { border-top: 1px solid #262a33; padding-top: 4px; }
+    .advanced-settings { border-top: 1px solid #2e3440; padding-top: 6px; }
     .settings-trigger { display: none; }
-    .settings-label { display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: var(--text-secondary); cursor: pointer; user-select: none; }
+    .settings-label { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--text-secondary); cursor: pointer; user-select: none; font-weight: 600; }
     .plus-icon { transition: transform 0.3s ease; }
     .settings-trigger:checked ~ .settings-label .plus-icon { transform: rotate(45deg); }
-    .settings-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; display: flex; flex-direction: column; gap: 4px; }
-    .settings-trigger:checked ~ .settings-content { max-height: 160px; margin-top: 4px; }
+    .settings-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; display: flex; flex-direction: column; gap: 6px; }
+    .settings-trigger:checked ~ .settings-content { max-height: 180px; margin-top: 6px; }
 
-    .mini-footer { text-align: center; font-family: 'Cinzel', serif; font-size: 10.5px; letter-spacing: 1.5px; font-weight: 700; color: var(--blue-accent); margin-top: 4px; }
+    .mini-footer { text-align: center; font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 1.5px; font-weight: 700; color: var(--blue-accent); margin-top: 6px; }
   </style>
 </head>
 <body>
@@ -267,24 +267,24 @@
 
       <div class="info-banner">
         <div class="banner-side">
-          <i id="weatherIcon" class="fas fa-sun" style="font-size: 16px; color: var(--gold-accent);"></i>
+          <i id="weatherIcon" class="fas fa-sun" style="font-size: 18px; color: var(--gold-accent);"></i>
           <div class="banner-divider-single"></div>
-          <div style="display: flex; flex-direction: column; line-height: 1.2;">
-            <span id="dynamicGreeting" style="font-weight: 700; color: var(--gold-accent); font-size: 11.5px;">صباح الخير</span>
-            <span id="weatherText" style="font-size: 9.5px; color: #ffffff;">جارِ تحديث الطقس...</span>
+          <div style="display: flex; flex-direction: column; line-height: 1.25;">
+            <span id="dynamicGreeting" style="font-weight: 700; color: var(--gold-accent); font-size: 13px;">صباح الخير</span>
+            <span id="weatherText" style="font-size: 10.5px; color: #ffffff;">جارِ تحديث الطقس...</span>
           </div>
         </div>
 
         <div class="banner-side" style="justify-content: flex-end; text-align: left;">
-          <div style="display: flex; align-items: center; gap: 6px;">
-            <div style="display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2;">
-              <span id="hijriDate" style="font-size: 9.5px; font-weight: 600; color: #ffffff;" dir="ltr">15 / 02 / 1448</span>
-              <span id="gregorianDate" style="font-size: 9.5px; font-weight: 600; color: #ffffff;" dir="ltr">19 / 08 / 2026</span>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <div style="display: flex; flex-direction: column; align-items: flex-end; line-height: 1.25;">
+              <span id="hijriDate" style="font-size: 10.5px; font-weight: 600; color: #ffffff;" dir="ltr">15 / 02 / 1448</span>
+              <span id="gregorianDate" style="font-size: 10.5px; font-weight: 600; color: #ffffff;" dir="ltr">20 / 08 / 2026</span>
             </div>
             <div class="banner-divider-single"></div>
-            <div style="display: flex; flex-direction: column; line-height: 1.2;">
-              <span style="font-size: 10.5px; font-weight: 700; color: #fff;" id="dayNameShort">Wed</span>
-              <span id="dayNameEn" style="font-size: 9.5px; color: #ffffff;">Wednesday</span>
+            <div style="display: flex; flex-direction: column; line-height: 1.25;">
+              <span style="font-size: 11.5px; font-weight: 700; color: #fff;">Hello</span>
+              <span id="dayNameEn" style="font-size: 10.5px; color: #ffffff;">Thursday</span>
             </div>
           </div>
         </div>
@@ -325,7 +325,7 @@
             <div class="advanced-settings">
               <input type="checkbox" id="teaSettingsToggle" class="settings-trigger">
               <label for="teaSettingsToggle" class="settings-label">
-                <span><i class="fas fa-sliders-h" style="color: var(--blue-accent);"></i> تخصيص نسب الشاي والسكر</span>
+                <span><i class="fas fa-sliders-h" style="color: var(--blue-accent);"></i> كيف أُحسب النسبة؟ (تخصيص النسب)</span>
                 <i class="fas fa-plus plus-icon"></i>
               </label>
               <div class="settings-content">
@@ -394,7 +394,6 @@
       if (e.scale !== 1) { e.preventDefault(); }
     }, { passive: false });
 
-    // التاريخ والأيام
     const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     const now = new Date();
     document.getElementById('dayNameEn').textContent = days[now.getDay()];
@@ -405,7 +404,6 @@
     document.getElementById('gregorianDate').textContent = `${gDay} / ${gMonth} / ${gYear}`;
     document.getElementById('hijriDate').textContent = `15 / 02 / 1448`;
     
-    // التحية وتغييرها حسب وقت اليوم تلقائياً
     const hour = now.getHours();
     const greetingElement = document.getElementById('dynamicGreeting');
     const appWrapper = document.getElementById('appWrapper');
@@ -416,7 +414,7 @@
       appWrapper.classList.add('wrapper-sunrise');
       weatherIcon.className = "fas fa-sun";
     } else if (hour >= 12 && hour < 18) {
-      greetingElement.textContent, greetingElement.textContent = "نهارك سعيد";
+      greetingElement.textContent = "نهارك سعيد";
       appWrapper.classList.add('wrapper-sunrise');
       weatherIcon.className = "fas fa-cloud-sun";
     } else {
@@ -425,7 +423,6 @@
       weatherIcon.className = "fas fa-moon";
     }
 
-    // الطقس الحي (المدينة المنورة افتراضياً أو حسب الموقع)
     async function fetchWeather() {
       try {
         const response = await fetch('https://api.open-meteo.com/v1/forecast?latitude=24.4686&longitude=39.6142&current=temperature_2m,weather_code');
@@ -449,7 +446,6 @@
       }, 2000);
     });
 
-    // حاسبة الشاي مع النسب القابلة للتعديل
     const teaWaterInput = document.getElementById('teaWater');
     const sugarResult = document.getElementById('sugarResult');
     const teaResult = document.getElementById('teaResult');
@@ -470,7 +466,6 @@
     teaRatioInput.addEventListener('input', calculateTea);
     calculateTea();
 
-    // حاسبة القهوة
     const coffeeWaterInput = document.getElementById('coffeeWater');
     const coffeeRatioSelect = document.getElementById('coffeeRatioSelect');
     const coffeeResult = document.getElementById('coffeeResult');
